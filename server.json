@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.mambabuilt/mcp-email-verifier",
-  "description": "Verify email lists on your own ZeroBounce, NeverBounce, MillionVerifier, BounceBan, or Reoon key.",
+  "description": "Verify email lists on your own ZeroBounce, NeverBounce, MillionVerifier, or BounceBan key.",
   "version": "1.0.1",
   "repository": {
     "url": "https://github.com/mambalabsdev/mcp-email-verifier",
@@ -25,7 +25,7 @@
         },
         {
           "name": "EMAIL_VERIFIER_API_KEY",
-          "description": "Your own API key for ZeroBounce, NeverBounce, MillionVerifier, BounceBan, or Reoon.",
+          "description": "Your own API key for ZeroBounce, NeverBounce, MillionVerifier, or BounceBan.",
           "isRequired": true,
           "isSecret": true,
           "format": "string"
