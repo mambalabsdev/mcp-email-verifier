@@ -1,0 +1,32 @@
+{
+  "name": "mcp-email-verifier",
+  "version": "1.0.2",
+  "description": "MCP server for Email Verifier. Verify email lists on your own ZeroBounce, NeverBounce, MillionVerifier, or BounceBan key: one flat row per address with a valid, invalid, catch all, risky, or unknown verdict plus role, free, and disposable flags. Runs on A",
+  "mcpServers": {
+    "mcp-email-verifier": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-email-verifier"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}",
+        "EMAIL_VERIFIER_API_KEY": "${EMAIL_VERIFIER_API_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "APIFY_TOKEN",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true
+    },
+    {
+      "name": "EMAIL_VERIFIER_API_KEY",
+      "description": "Email Verifier Api Key for this server",
+      "envVar": "EMAIL_VERIFIER_API_KEY",
+      "sensitive": true
+    }
+  ]
+}
