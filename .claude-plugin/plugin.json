@@ -1,0 +1,46 @@
+{
+  "name": "mamba-email-verifier",
+  "displayName": "Email Verifier",
+  "version": "1.0.2",
+  "description": "MCP server for Email Verifier. Verify email lists on your own ZeroBounce, NeverBounce, MillionVerifier, or BounceBan key: one flat row per address with a valid, invalid, catch all, risky, or unknown verdict plus role, free, and disposable flags. Runs on Apify. Clay-ready output.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/email-verifier",
+  "repository": "https://github.com/mambalabsdev/mcp-email-verifier",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "email-verification",
+    "zerobounce",
+    "neverbounce",
+    "deliverability"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/email-verifier",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-email-verifier/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-email-verifier": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-email-verifier@1.0.2"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
