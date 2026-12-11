@@ -213,7 +213,7 @@ server.registerTool(
   {
     title: "Verify email addresses on your own verification key",
     description:
-      "Check whether email addresses will deliver, using the caller's own ZeroBounce, NeverBounce, MillionVerifier, or BounceBan account. Give emails (1 to 5,000 addresses) and provider (zerobounce by default). The service API key is read from this server's environment (EMAIL_VERIFIER_API_KEY), never from the tool arguments, and the service bills each check to the key owner. Returns one flat row per address: verdict (valid, invalid, catch_all, risky, or unknown), provider_status, provider_sub_status, is_role, is_free_email, is_disposable, did_you_mean, row_status, and error_reason. Addresses with broken syntax are not sent; repeats are checked once. If the key is missing the call is refused before any run starts. Bad input returns one free row whose error_reason starts with input_invalid. A run that does not succeed is returned as an error with its run ID. Read-only; requires an APIFY_TOKEN; Apify charges per address the service answered valid, invalid, catch all, or risky.",
+      "Check whether email addresses will deliver, using the caller's own ZeroBounce, NeverBounce, MillionVerifier, BounceBan, or Reoon account. Give emails (1 to 5,000 addresses) and provider (zerobounce by default). The service API key is read from this server's environment (EMAIL_VERIFIER_API_KEY), never from the tool arguments, and the service bills each check to the key owner. Returns one flat row per address: verdict (valid, invalid, catch_all, risky, or unknown), provider_status, provider_sub_status, is_role, is_free_email, is_disposable, did_you_mean, row_status, error_reason, and from a free DNS read domain_has_mx and domain_mail_host (google, microsoft_365, proofpoint, and others). Addresses with broken syntax are not sent; repeats are checked once. If the key is missing the call is refused before any run starts. Bad input returns one free row whose error_reason starts with input_invalid. A run that does not succeed is returned as an error with its run ID. Read-only; requires an APIFY_TOKEN; Apify charges per address the service answered valid, invalid, catch all, or risky.",
     annotations: {
       title: "Verify email addresses on your own verification key",
       readOnlyHint: false,
@@ -224,7 +224,7 @@ server.registerTool(
     inputSchema: {
       emails: z.array(z.string()).describe("The addresses to verify, 1 to 5,000 per run. A repeat of an address is verified and charged once."),
       email: z.string().optional().describe("One more address, added to emails."),
-      provider: z.string().optional().describe("The service the key in EMAIL_VERIFIER_API_KEY belongs to: zerobounce, neverbounce, millionverifier, or bounceban. Default zerobounce."),
+      provider: z.string().optional().describe("The service the key in EMAIL_VERIFIER_API_KEY belongs to: zerobounce, neverbounce, millionverifier, bounceban, or reoon. Default zerobounce."),
       concurrency: z.string().optional().describe("How many addresses are checked at the same time, 1 to 20. Default 5. Lower it if the service plan has a tight rate limit."),
       max_charge_usd: z.string().optional().describe("Optional. The run stops before an actor charge that would pass this amount. The verification service bills separately."),
     },
@@ -232,7 +232,7 @@ server.registerTool(
   async (args) => {
     const input = withServiceKey(compact(args as Record<string, unknown>), process.env);
     if (!input) {
-      return { isError: true, content: [{ type: "text", text: `${KEY_ENV} is not set. Set it to your own API key for ZeroBounce, NeverBounce, MillionVerifier, or BounceBan, and pass provider if it is not ZeroBounce. No run was started and nothing was charged.` }] };
+      return { isError: true, content: [{ type: "text", text: `${KEY_ENV} is not set. Set it to your own API key for ZeroBounce, NeverBounce, MillionVerifier, BounceBan, or Reoon, and pass provider if it is not ZeroBounce. No run was started and nothing was charged.` }] };
     }
     return runActor("CzVJ4NlaCKk80xpgE", "Email Verifier", input);
   },

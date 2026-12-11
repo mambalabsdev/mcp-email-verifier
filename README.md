@@ -2,7 +2,7 @@
 
 [![Glama score](https://glama.ai/mcp/servers/mambalabsdev/mcp-email-verifier/badges/score.svg)](https://glama.ai/mcp/servers/mambalabsdev/mcp-email-verifier) [![MCP Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%3Fsearch%3Dcom.mambabuilt%252Fmcp-email-verifier%26limit%3D1&query=%24.servers%5B0%5D._meta%5B%22io.modelcontextprotocol.registry%2Fofficial%22%5D.status&label=mcp%20registry&color=blue)](https://registry.modelcontextprotocol.io/v0/servers?search=com.mambabuilt/mcp-email-verifier&limit=1) [![npm version](https://img.shields.io/npm/v/@mambalabsdev/mcp-email-verifier)](https://www.npmjs.com/package/@mambalabsdev/mcp-email-verifier) [![npm downloads](https://img.shields.io/npm/dm/@mambalabsdev/mcp-email-verifier)](https://www.npmjs.com/package/@mambalabsdev/mcp-email-verifier) [![license](https://img.shields.io/github/license/mambalabsdev/mcp-email-verifier)](https://github.com/mambalabsdev/mcp-email-verifier/blob/main/LICENSE) [![mcpservers.org](https://img.shields.io/badge/mcpservers.org-listed-blue)](https://mcpservers.org/servers/mambalabsdev/mcp-email-verifier) <a href="https://serverdex.io/server/com-mambabuilt-mcp-email-verifier?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Email Verifier: listed on Serverdex" width="123" height="40" loading="lazy"></a>
 
-An MCP server for the Mamba Labs [Email List Verifier, Bring Your Own Key](https://apify.com/mambalabs/email-verifier) actor on Apify. Give it a list of email addresses and it checks each one with the verification service you already pay for: ZeroBounce, NeverBounce, MillionVerifier, or BounceBan. You supply the service key.
+An MCP server for the Mamba Labs [Email List Verifier, Bring Your Own Key](https://apify.com/mambalabs/email-verifier) actor on Apify. Give it a list of email addresses and it checks each one with the verification service you already pay for: ZeroBounce, NeverBounce, MillionVerifier, BounceBan, or Reoon. You supply the service key.
 
 ## What's Inside
 
@@ -20,7 +20,8 @@ An MCP server for the Mamba Labs [Email List Verifier, Bring Your Own Key](https
 ## What it does
 
 - **One flat row per address**: `verdict` (valid, invalid, catch_all, risky, or unknown), the service's own `provider_status` and `provider_sub_status`, `is_role`, `is_free_email`, `is_disposable`, and `did_you_mean` for a spelling fix.
-- **One layout for every service**: the four services spell their answers differently; every row uses the same five verdicts and the same columns.
+- **Mail host per domain, free**: `domain_has_mx` and `domain_mail_host` (google, microsoft_365, proofpoint, mimecast, and others) from one DNS lookup per domain, with no call to your service.
+- **One layout for every service**: the five services spell their answers differently; every row uses the same five verdicts and the same columns.
 - **Credits protected**: an address with broken syntax is never sent, a repeat is checked once, and a rejected key or an empty service balance stops the run from sending more.
 
 Bad input returns one free row whose `error_reason` starts with `input_invalid:`. With no key set, the tool refuses before any run starts, so nothing is charged.
@@ -29,7 +30,7 @@ All of the work runs on Apify. This package is a thin client that starts the act
 
 ## Quick start
 
-You need Node.js 18 or newer, an Apify account with an API token, and an API key for one of the four services.
+You need Node.js 18 or newer, an Apify account with an API token, and an API key for one of the five services.
 
 Add this to your Claude Desktop config (`claude_desktop_config.json`), Cursor, or any MCP client:
 
@@ -57,7 +58,7 @@ Restart the client. The `verify_emails` tool appears.
 
 - Node.js 18 or newer.
 - An Apify API token from [console.apify.com/account/integrations](https://console.apify.com/account/integrations), set as `APIFY_TOKEN`. The server lists its tool without a token; a call needs one.
-- Your own API key for ZeroBounce, NeverBounce, MillionVerifier, or BounceBan, set as `EMAIL_VERIFIER_API_KEY`.
+- Your own API key for ZeroBounce, NeverBounce, MillionVerifier, BounceBan, or Reoon, set as `EMAIL_VERIFIER_API_KEY`.
 
 ## Example prompts
 
@@ -87,7 +88,7 @@ Every buyer facing input of the actor except `api_key`, which comes from `EMAIL_
 |---|---|---|
 | `emails` | array | Required. The addresses to verify, 1 to 5,000 per run |
 | `email` | string | One more address, added to `emails` |
-| `provider` | string | zerobounce (default), neverbounce, millionverifier, or bounceban. The service your key belongs to |
+| `provider` | string | zerobounce (default), neverbounce, millionverifier, bounceban, or reoon. The service your key belongs to |
 | `concurrency` | string | Addresses checked at the same time, 1 to 20. Default 5 |
 | `max_charge_usd` | string | Optional. The run stops before an actor charge that would pass this amount |
 
