@@ -4,6 +4,8 @@
 
 An MCP server for the Mamba Labs [Email List Verifier, Bring Your Own Key](https://apify.com/mambalabs/email-verifier) actor on Apify. Give it a list of email addresses and it checks each one with the verification service you already pay for: ZeroBounce, NeverBounce, MillionVerifier, BounceBan, or Reoon. You supply the service key.
 
+![Email List Verifier, Bring Your Own Key output sample](docs/screenshots/email-verifier.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
